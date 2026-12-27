@@ -39,14 +39,6 @@ def trading_hours(now=None):
     return (9 * 60 + 25 <= m <= 11 * 60 + 30) or (13 * 60 <= m <= 15 * 60 + 2)
 
 
-def notify(title, body):
-    try:
-        from plyer import notification
-        notification.notify(title=title, message=body[:180], timeout=8)
-    except Exception:
-        pass
-
-
 def push_webhook(url, text):
     if not url.strip():
         return
@@ -163,7 +155,6 @@ class Monitor(BoxLayout):
                     self.last_alert[code] = ts
                     msg = f"[{self.source}][{level}] {code} {now:%H:%M:%S} | " + sdi.fmt(w, sc, core, level)
                     self.log(msg)
-                    notify(L("势大力沉异动", "SDI-R Alert"), f"{code} {level} SDI={sc:.0f}")
                     push_webhook(self.webhook.text, msg)
             except Exception as e:
                 self.log(f"ERR {type(e).__name__}: {e}")
