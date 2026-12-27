@@ -13,7 +13,7 @@ android.minapi = 24
 android.wake_lock = True
 android.api = 35
 android.ndk = 26b
-p4a.branch = master
+p4a.branch = v2024.01.21
 
 [buildozer]
 log_level = 2
