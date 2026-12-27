@@ -1,4 +1,4 @@
-"""独立安卓盯盘 App（Kivy + pytdx + SDI-R 区间模型）。
+"""独立安卓盯盘 App（Kivy + SDI-R 区间模型）。
 打包：buildozer -v android debug
 """
 import os, sys, time, json, threading, datetime, urllib.request
