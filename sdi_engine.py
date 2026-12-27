@@ -145,7 +145,10 @@ def fmt(w, sdi, core, level):
 
 def connect_live():
     """挑选可用的通达信实时行情节点，返回 (api, host)；无可用节点返回 (None, None)。"""
-    from pytdx.hq import TdxHq_API
+    try:
+        from pytdx.hq import TdxHq_API
+    except ImportError:
+        return None, None
     import socket
     socket.setdefaulttimeout(5)
     for h, p in LIVE_HOSTS:
